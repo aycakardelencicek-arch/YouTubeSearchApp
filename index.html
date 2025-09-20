@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>YouTube Search</title>
+    <link rel="manifest" href="manifest.json"> <!-- Link to the manifest file -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f9f9f9;
+            touch-action: manipulation; /* Prevents zooming on touch devices */
+            margin: 0; /* Remove default margin */
+        }
+        input {
+            padding: 10px;
+            width: 300px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px; /* Prevents zooming on mobile */
+            -webkit-text-size-adjust: 100%; /* Prevents text size adjustment */
+            -moz-text-size-adjust: 100%; /* Prevents text size adjustment */
+            -ms-text-size-adjust: 100%; /* Prevents text size adjustment */
+            text-size-adjust: 100%; /* Prevents text size adjustment */
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px; /* Space between input and button */
+        }
+        button:hover {
+            background-color: #cc0000;
+        }
+    </style>
+</head>
+<body>
+    <h1>YouTube Search</h1>
+    <form>
+        <input type="text" id="searchQuery" placeholder="Search YouTube...">
+        <button id="searchButton">Search</button>
+    </form>
+
+    <script>
+        document.getElementById('searchButton').addEventListener('click', function(event) {
+            event.preventDefault();
+            const query = document.getElementById('searchQuery').value;
+            const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}&sp=EgIYAw%253D%253D`;
+            window.open(url, '_blank');
+        });
+    </script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('service-worker.js').then(function(registration) {
+                    console.log('Service Worker registered with scope:', registration.scope);
+                }, function(error) {
+                    console.log('Service Worker registration failed:', error);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
